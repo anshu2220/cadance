@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasks — CADANCE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="tasks.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-diamond" aria-hidden="true"></span>
+        <span class="logo">Cadance</span>
+      </div>
+
+      <nav class="nav">
+        <a href="index.html" class="nav-link">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="3" width="6" height="6" rx="1.5" />
+            <rect x="11" y="3" width="6" height="6" rx="1.5" />
+            <rect x="3" y="11" width="6" height="6" rx="1.5" />
+            <rect x="11" y="11" width="6" height="6" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="tasks.html" class="nav-link active">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5 10.5l3 3 7-7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Tasks</span>
+        </a>
+
+        <a href="calendar.html" class="nav-link">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="4" width="14" height="13" rx="2" />
+            <path d="M3 8h14M7 2.5v3M13 2.5v3" stroke-linecap="round" />
+          </svg>
+          <span>Calendar</span>
+        </a>
+
+        <button type="button" class="nav-link">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="10" cy="11" r="6.5" />
+            <path d="M10 7.5V11l2.5 1.5M8 2.5h4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Pomodoro</span>
+        </button>
+
+        
+
+      <div class="sidebar-note">
+        <p class="sidebar-note-title">Calm & ordered</p>
+        <p class="sidebar-note-text">Sorted by date; today's tasks sync to Home.</p>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="content-area">
+      <header class="topbar">
+        <span class="topbar-date" id="current-date">Fri, Nov 20, 2026</span>
+        <div class="topbar-right">
+          <span class="user-badge">Guest</span>
+        </div>
+      </header>
+
+      <main class="main tasks-page">
+        <!-- Segmented Block Progress Bars -->
+        <section class="card progress-card">
+          <div class="tasks-header">
+            <div>
+              <h1 style="font-size: 24px;">Tasks</h1>
+              <p class="subtitle">Current-month tasks are sorted by date; future-month tasks stay in Monthly.</p>
+            </div>
+          </div>
+
+          <div class="progress-grid">
+            <div class="progress-box box-lavender">
+              <div class="progress-top">
+                <span class="progress-label">This Month's Tasks</span>
+                <span class="progress-pct" id="tasks-pct">0%</span>
+              </div>
+              <div class="block-tracker" id="tasks-blocks" aria-hidden="true"></div>
+              <p class="progress-meta" id="tasks-meta">0 / 0 completed</p>
+            </div>
+
+            <div class="progress-box box-warm">
+              <div class="progress-top">
+                <span class="progress-label">Monthly (Later Months)</span>
+                <span class="progress-pct" id="monthly-pct">0%</span>
+              </div>
+              <div class="block-tracker" id="monthly-blocks" aria-hidden="true"></div>
+              <p class="progress-meta" id="monthly-meta">0 / 0 completed</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Add Task Form -->
+        <section class="card">
+          <div class="card-head">
+            <h2>Add Task</h2>
+            <span>Today's date appears on Dashboard</span>
+          </div>
+
+          <form class="add-task-form" id="add-task-form">
+            <input
+              type="text"
+              id="task-title-input"
+              placeholder="Write a new task..."
+              required
+            />
+
+            <select id="task-category-input" aria-label="Category">
+              <option value="Study" selected>Study</option>
+              <option value="Personal">Personal</option>
+              <option value="Project">Project</option>
+              <option value="Wellness">Wellness</option>
+            </select>
+
+            <input
+              type="date"
+              id="task-date-input"
+              aria-label="Task date"
+              required
+            />
+
+            <button type="submit" class="btn-primary">Add</button>
+          </form>
+        </section>
+
+        <!-- Sorted Tasks List (Current Month, Sorted by Date) -->
+        <section class="card">
+          <div class="card-head">
+            <div class="section-title-row">
+              <span class="dot dot-purple"></span>
+              <h2>Tasks (Sorted by Date)</h2>
+            </div>
+            <span id="sorted-tasks-count">0 tasks</span>
+          </div>
+
+          <ul class="task-rows" id="sorted-tasks-list"></ul>
+        </section>
+
+        <!-- Separate Monthly Tasks List (Next Month & Beyond) -->
+        <section class="card">
+          <div class="card-head">
+            <div class="section-title-row">
+              <span class="dot dot-amber"></span>
+              <h2>Monthly</h2>
+            </div>
+            <span id="monthly-tasks-count">0 tasks</span>
+          </div>
+
+          <ul class="task-rows" id="monthly-tasks-list"></ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav">
+    <a href="index.html" class="mobile-link">Home</a>
+    <a href="tasks.html" class="mobile-link active">Tasks</a>
+    <a href="calendar.html" class="mobile-link">Calendar</a>
+        <a href="pomodoro.html" class="mobile-link">Pomodoro</a>
+
+  </nav>
+
+  <script src="tasks.js"></script>
+</body>
+</html>

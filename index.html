@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CADANCE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Left Sidebar (White & Light Purple) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-diamond" aria-hidden="true"></span>
+        <span class="logo">Cadance</span>
+      </div>
+
+      <nav class="nav">
+        <button type="button" class="nav-link active" data-nav="dashboard">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="3" width="6" height="6" rx="1.5" />
+            <rect x="11" y="3" width="6" height="6" rx="1.5" />
+            <rect x="3" y="11" width="6" height="6" rx="1.5" />
+            <rect x="11" y="11" width="6" height="6" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-link" data-nav="tasks">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5 10.5l3 3 7-7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Tasks</span>
+        </button>
+
+        <button type="button" class="nav-link" data-nav="calendar">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="4" width="14" height="13" rx="2" />
+            <path d="M3 8h14M7 2.5v3M13 2.5v3" stroke-linecap="round" />
+          </svg>
+          <span>Calendar</span>
+        </button>
+
+        <button type="button" class="nav-link" data-nav="pomodoro">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="10" cy="11" r="6.5" />
+            <path d="M10 7.5V11l2.5 1.5M8 2.5h4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Pomodoro</span>
+        </button>
+
+      
+      </nav>
+
+      <div class="sidebar-note">
+        <p class="sidebar-note-title">Steady pace</p>
+        <p class="sidebar-note-text">One focused block at a time.</p>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="content-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+  <span class="topbar-date" id="current-date">Mon, Nov 23, 2026</span>
+  <div class="topbar-right">
+    <span class="user-badge" id="user-badge">Guest</span>
+  </div>
+</header>
+
+      <main class="main">
+        <!-- Welcome + Single Productivity Donut Ring -->
+        <section class="hero-card">
+          <div class="hero-copy">
+            <h1 id="greeting">Welcome back, Test</h1>
+            <p class="subtitle">Stay focused. Keep your tasks calm and clear today.</p>
+          </div>
+
+          <div class="donut" id="productivity-ring" style="--value: 30%;">
+            <div class="donut-center">
+              <span class="donut-number" id="productivity-text">30%</span>
+              <span class="donut-sub">Productivity</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Nearest 2 Upcoming Reminders (Top Area) -->
+        <section class="card upcoming-card" id="upcoming-reminders-section">
+          <div class="card-head">
+            <h2>Upcoming Reminders</h2>
+            <span id="upcoming-count">Nearest 2</span>
+          </div>
+          <ul class="upcoming-list" id="upcoming-list">
+            <li class="upcoming-empty">No upcoming reminders yet.</li>
+          </ul>
+        </section>
+
+        <!-- 4 Summary Stats -->
+        <section class="stats">
+          <div class="stat-box stat-lavender">
+            <p class="stat-label">Tasks Today</p>
+            <p class="stat-num" id="stat-tasks">5</p>
+            <p class="stat-note">Planned</p>
+          </div>
+
+          <div class="stat-box stat-mint">
+            <p class="stat-label">Completed</p>
+            <p class="stat-num" id="stat-completed">2</p>
+            <p class="stat-note green" id="stat-rate">40% done</p>
+          </div>
+
+          <div class="stat-box stat-violet">
+            <p class="stat-label">Focus Time</p>
+            <p class="stat-num" id="stat-focus">1h 15m</p>
+            <p class="stat-note">3 sessions</p>
+          </div>
+
+          <div class="stat-box stat-warm">
+            <p class="stat-label">Current Streak 🔥</p>
+            <p class="stat-num" id="stat-streak">6 days</p>
+            <p class="stat-note green">On track</p>
+          </div>
+        </section>
+
+        <!-- Tasks + Circular Pomodoro Timer -->
+        <section class="two-col">
+          <!-- Today's Tasks -->
+          <div class="card">
+            <div class="card-head">
+              <h2>Today's Tasks</h2>
+              <span id="task-summary">2 / 5 done</span>
+            </div>
+
+            <form class="task-form" id="task-form">
+              <input
+                type="text"
+                id="task-input"
+                placeholder="Add a new task..."
+                required
+              />
+              <select id="priority-select">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <button type="submit" class="btn-primary">Add</button>
+            </form>
+
+            <ul class="task-list" id="task-list">
+              <li class="task-row done" data-priority="High">
+                <label class="task-left">
+                  <input type="checkbox" class="task-check" checked />
+                  <span>Finish CADANCE layout</span>
+                </label>
+                <div class="task-right">
+                  <span class="badge high">High</span>
+                  <button type="button" class="mini-btn edit-btn">Edit</button>
+                  <button type="button" class="mini-btn delete-btn">Delete</button>
+                </div>
+              </li>
+
+              <li class="task-row done" data-priority="Medium">
+                <label class="task-left">
+                  <input type="checkbox" class="task-check" checked />
+                  <span>Practice C basics</span>
+                </label>
+                <div class="task-right">
+                  <span class="badge medium">Medium</span>
+                  <button type="button" class="mini-btn edit-btn">Edit</button>
+                  <button type="button" class="mini-btn delete-btn">Delete</button>
+                </div>
+              </li>
+
+              <li class="task-row" data-priority="High">
+                <label class="task-left">
+                  <input type="checkbox" class="task-check" />
+                  <span>Review QA test cases</span>
+                </label>
+                <div class="task-right">
+                  <span class="badge high">High</span>
+                  <button type="button" class="mini-btn edit-btn">Edit</button>
+                  <button type="button" class="mini-btn delete-btn">Delete</button>
+                </div>
+              </li>
+
+              <li class="task-row" data-priority="Low">
+                <label class="task-left">
+                  <input type="checkbox" class="task-check" />
+                  <span>Check catalog stock notes</span>
+                </label>
+                <div class="task-right">
+                  <span class="badge low">Low</span>
+                  <button type="button" class="mini-btn edit-btn">Edit</button>
+                  <button type="button" class="mini-btn delete-btn">Delete</button>
+                </div>
+              </li>
+
+              <li class="task-row" data-priority="Medium">
+                <label class="task-left">
+                  <input type="checkbox" class="task-check" />
+                  <span>Evening walk</span>
+                </label>
+                <div class="task-right">
+                  <span class="badge medium">Medium</span>
+                  <button type="button" class="mini-btn edit-btn">Edit</button>
+                  <button type="button" class="mini-btn delete-btn">Delete</button>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Circular Pomodoro Timer -->
+          <div class="card pomodoro-card">
+            <div class="card-head">
+              <h2>Pomodoro</h2>
+              <span id="timer-status">25 min</span>
+            </div>
+
+            <div class="circle-timer-wrap">
+              <svg class="timer-svg" viewBox="0 0 160 160">
+                <circle class="timer-track" cx="80" cy="80" r="68" />
+                <circle class="timer-ring" id="timer-ring" cx="80" cy="80" r="68" />
+              </svg>
+              <div class="timer-center">
+                <span class="timer-time" id="timer-display">25:00</span>
+                <span class="timer-label" id="timer-sub">Focus</span>
+              </div>
+            </div>
+
+            <div class="timer-buttons">
+              <button type="button" class="btn-primary" id="start-btn">Start</button>
+              <button type="button" class="btn-secondary" id="pause-btn">Pause</button>
+              <button type="button" class="btn-secondary" id="reset-btn">Reset</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav">
+    <button type="button" class="mobile-link active" data-nav="dashboard">Home</button>
+    <button type="button" class="mobile-link" data-nav="tasks">Tasks</button>
+    <button type="button" class="mobile-link" data-nav="pomodoro">Timer</button>
+    <button type="button" class="mobile-link" data-nav="habits">Habits</button>
+    <button type="button" class="mobile-link" data-nav="settings">Settings</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
