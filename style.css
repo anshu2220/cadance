@@ -96,6 +96,7 @@ button {
   flex-direction: column;
   gap: 5px;
   margin-top: 18px;
+  padding-top: 195%;
 }
 
 .nav-link {

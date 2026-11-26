@@ -1,8 +1,9 @@
 /* Calendar Page */
 .cal-card {
-  border-radius: 18px;
-  padding: 24px;
-  box-shadow: 0 8px 24px rgba(108, 86, 168, 0.05);
+  border-radius: 14px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .cal-header {
@@ -46,7 +47,7 @@
   position: relative;
   padding: 13px 6px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--bg);
   color: var(--text);
   font-size: 14px;
@@ -95,7 +96,7 @@
 .cal-day.past {
   opacity: 0.38;
   cursor: not-allowed;
-  background: #f6f4fa;
+  background: var(--bg);
 }
 
 .reminder-form {
@@ -148,7 +149,7 @@
   gap: 10px;
   padding: 10px 13px;
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 10px;
   background: var(--bg);
   font-size: 13.5px;
 }
@@ -210,5 +211,9 @@
 
   .reminder-form {
     flex-direction: column;
+  }
+
+  .mobile-nav {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
